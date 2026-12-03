@@ -1,258 +1,197 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heladería Famulari · Helado artesanal en Balvanera</title>
-<meta name="description" content="Helado artesanal en Av. Jujuy 211, Balvanera. Pedí por teléfono: 1 kg, ½ kg y ¼ kg.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config = { theme: { extend: {
-  colors: { cream:'#FFF8EC', cream2:'#F6E9D2', choc:'#3B2314', choc2:'#5A3822', pista:'#8DA66A', gold:'#C9A24B' },
-  fontFamily: { serif:['"Playfair Display"','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
-}}};
-</script>
-<style>
-  html{scroll-behavior:smooth}
-  .ph{background:linear-gradient(135deg,#5A3822,#C9A24B 60%,#8DA66A)}
-  .chip input:checked + span{background:#3B2314;color:#FFF8EC;border-color:#3B2314}
-  .chip input:disabled + span{opacity:.35;cursor:not-allowed}
-  .size input:checked + div{border-color:#3B2314;background:#fff;box-shadow:0 6px 20px rgba(59,35,20,.15)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heladería Kronch · Helado artesanal en Balvanera y Once</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            vainilla: '#FFFDF9',
+            marino: '#1E293B',
+            frutilla: '#F43F5E',
+            pistacho: '#10B981',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FFFDF9; color: #1E293B; }
+    .brutal-card {
+      background: #FFFFFF;
+      border: 2px solid #1E293B;
+      box-shadow: 4px 4px 0px #1E293B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .brutal-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px #1E293B;
+    }
+    .brutal-btn {
+      border: 2px solid #1E293B;
+      box-shadow: 3px 3px 0px #1E293B;
+      transition: all 0.12s ease;
+    }
+    .brutal-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1E293B;
+    }
+  </style>
 </head>
-<body class="bg-cream text-choc font-sans antialiased">
+<body class="font-sans antialiased selection:bg-frutilla selection:text-white">
 
-<!-- NAV -->
-<header class="sticky top-0 z-30 bg-cream/90 backdrop-blur border-b border-choc/10">
-  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-    <a href="#top" class="font-serif font-bold text-xl">Famulari <span class="text-gold">·</span> Gelato</a>
-    <nav class="hidden md:flex gap-6 text-sm font-medium">
-      <a href="#menu" class="hover:text-gold">Menú</a><a href="#porque" class="hover:text-gold">Por qué elegirnos</a><a href="#contacto" class="hover:text-gold">Contacto</a>
-    </nav>
-    <a data-call href="tel:+541145669793" class="bg-choc text-cream text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full text-center leading-tight">Llamar para Pedir (011 4566-9793)</a>
-  </div>
-</header>
+  <!-- HEADER FIJO -->
+  <header class="sticky top-0 z-40 bg-vainilla/95 backdrop-blur border-b-2 border-marino">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-frutilla border-2 border-marino flex items-center justify-center text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2a5 5 0 0 1 5 5c0 1.2-.4 2.3-1.1 3.1L12 22 8.1 10.1A5 5 0 0 1 12 2Z"/>
+            <path d="M8 10h8"/>
+          </svg>
+        </div>
+        <span class="font-display font-extrabold text-2xl tracking-tight text-marino">KRONCH</span>
+      </div>
 
-<!-- HERO -->
-<section id="top" class="relative overflow-hidden">
-  <div class="absolute inset-0 ph" id="heroBg"></div>
-  <img data-img="hero" alt="Bochas de chocolate amargo, dulce de leche y pistacho en cucurucho artesanal" class="absolute inset-0 w-full h-full object-cover hidden">
-  <div class="absolute inset-0 bg-gradient-to-r from-choc/90 via-choc/60 to-transparent"></div>
-  <div class="relative max-w-6xl mx-auto px-4 py-20 md:py-32 text-cream">
-    <span class="inline-flex items-center gap-2 bg-cream/15 border border-cream/30 rounded-full px-4 py-1.5 text-sm font-medium">⭐ 4.9 en Google</span>
-    <h1 class="font-serif font-extrabold text-4xl md:text-6xl leading-tight mt-5 max-w-2xl">Helado artesanal que se siente en el alma</h1>
-    <p class="mt-5 text-lg md:text-xl max-w-xl text-cream/90 font-serif italic">Clásicos que sorprenden. Calidad en cada bocado. Helados que se sienten en el alma.</p>
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a data-call href="tel:+541145669793" class="bg-gold hover:bg-[#d8b25a] text-choc font-bold text-lg px-8 py-4 rounded-full shadow-lg transition">Llamar para Pedir (011 4566-9793)</a>
-      <a href="#menu" class="border border-cream/60 px-8 py-4 rounded-full font-semibold text-lg hover:bg-cream/10">Ver menú</a>
+      <div class="flex items-center gap-3">
+        <div id="status-badge" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-marino bg-pistacho/15 text-marino">
+          <span class="w-2 h-2 rounded-full bg-pistacho animate-pulse"></span>
+          <span id="status-text">Abierto ahora (hasta 02:00 hs)</span>
+        </div>
+
+        <button onclick="toggleCart(true)" class="brutal-btn bg-marino text-white px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span>Pedido</span>
+          <span id="cart-count" class="bg-frutilla text-white text-xs font-extrabold px-2 py-0.5 rounded-full border border-white">0</span>
+        </button>
+      </div>
     </div>
-    <p class="mt-6 text-sm text-cream/80">Av. Jujuy 211, Balvanera · Lunes a sábado de 11 a 23 hs</p>
-  </div>
-</section>
+  </header>
 
-<!-- MENU -->
-<section id="menu" class="max-w-6xl mx-auto px-4 py-16">
-  <h2 class="font-serif font-bold text-3xl md:text-4xl text-center">Menú y precios</h2>
-  <p class="text-center text-choc2 mt-2">Elegí tu tamaño y armá tu pedido en segundos.</p>
+  <!-- HERO SECTION -->
+  <section class="max-w-5xl mx-auto px-4 pt-10 pb-12 md:pt-16 md:pb-16">
+    <div class="brutal-card rounded-3xl p-6 sm:p-10 md:p-12 bg-white relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 bg-pistacho/20 border border-marino text-marino text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full mb-5">
+        <span>🍦 Delivery propio en Balvanera y Once • Abierto hasta las 2 AM</span>
+      </div>
 
-  <div class="grid md:grid-cols-3 gap-5 mt-10">
-    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-choc/10">
-      <div class="h-44 ph relative"><img data-img="pote" alt="Pote de helado artesanal de 1 kg" class="absolute inset-0 w-full h-full object-cover hidden"></div>
-      <div class="p-5"><h3 class="font-serif font-bold text-xl">1 kg de helado</h3><p class="text-sm text-choc2">Hasta 4 sabores</p>
-        <p class="font-bold text-2xl mt-2">$24.000</p><button data-quick="1kg" class="mt-3 w-full bg-choc text-cream py-2.5 rounded-full font-semibold">Pedir este</button></div>
-    </article>
-    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-choc/10">
-      <div class="h-44 ph relative"><img data-img="sabores" alt="Sabores cremosos artesanales" class="absolute inset-0 w-full h-full object-cover hidden"></div>
-      <div class="p-5"><h3 class="font-serif font-bold text-xl">½ kg de helado</h3><p class="text-sm text-choc2">Hasta 3 sabores</p>
-        <p class="font-bold text-2xl mt-2">$13.000</p><button data-quick="half" class="mt-3 w-full bg-choc text-cream py-2.5 rounded-full font-semibold">Pedir este</button></div>
-    </article>
-    <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-choc/10">
-      <div class="h-44 ph relative"><img data-img="vasitos" alt="Vasitos comestibles crujientes" class="absolute inset-0 w-full h-full object-cover hidden"></div>
-      <div class="p-5"><h3 class="font-serif font-bold text-xl">¼ kg de helado</h3><p class="text-sm text-choc2">Hasta 3 sabores</p>
-        <p class="font-bold text-2xl mt-2">$8.000</p><button data-quick="quarter" class="mt-3 w-full bg-choc text-cream py-2.5 rounded-full font-semibold">Pedir este</button></div>
-    </article>
-  </div>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl text-marino leading-[1.08] max-w-3xl mb-5">
+        Tu antojo de helado artesanal, directo a tu puerta.
+      </h1>
 
-  <div class="mt-6 bg-cream2 rounded-2xl p-5 flex flex-wrap gap-x-8 gap-y-1 justify-center text-sm font-medium">
-    <span class="font-serif font-bold">Extras:</span>
-    <span>Vasito comestible $250</span><span>Pack 3 vasitos $700</span><span>Pack 6 vasitos $1.350</span>
-  </div>
+      <p class="text-slate-600 text-base sm:text-lg max-w-2xl mb-8 leading-relaxed">
+        Elegí tus potes, cucuruchos y sabores favoritos en segundos y mandá tu pedido listo por WhatsApp. Sin intermediarios ni comisiones de apps.
+      </p>
 
-  <!-- BUILDER -->
-  <div id="pedido" class="mt-12 bg-cream2/60 border border-choc/10 rounded-3xl p-6 md:p-10">
-    <h3 class="font-serif font-bold text-2xl md:text-3xl">Armá tu pedido</h3>
-
-    <p class="font-semibold mt-6 mb-2">1. Tamaño</p>
-    <div class="grid sm:grid-cols-3 gap-3 size" id="sizes"></div>
-
-    <p class="font-semibold mt-6 mb-1">2. Sabores <span id="flavCount" class="text-sm font-normal text-choc2"></span></p>
-    <div class="flex flex-wrap gap-2" id="flavors"></div>
-
-    <p class="font-semibold mt-6 mb-2">3. Extras (opcional)</p>
-    <div class="grid sm:grid-cols-3 gap-3" id="extras"></div>
-
-    <div class="mt-8 bg-white border-2 border-choc/15 rounded-2xl p-5 md:p-6">
-      <h4 class="font-serif font-bold text-xl">Resumen de tu pedido</h4>
-      <ul id="summary" class="mt-3 space-y-1.5 text-sm md:text-base"></ul>
-      <div class="mt-4 flex items-center justify-between border-t border-choc/15 pt-4"><span class="text-choc2">Total estimado</span><span class="font-bold text-3xl" id="total">$0</span></div>
-      <a id="callBtn" href="tel:+541145669793" class="mt-5 block text-center bg-choc hover:bg-choc2 text-cream font-bold text-lg px-6 py-4 rounded-full shadow">Llamar para Pedir (011 4566-9793)</a>
-      <p id="hint" class="text-sm text-choc2 mt-3 text-center"></p>
-      <p class="text-xs text-choc2 mt-1 text-center">Tené este resumen a mano y dictáselo al local. Lunes a sábado de 11 a 23 hs.</p>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#armar-pedido" class="brutal-btn bg-frutilla hover:bg-rose-600 text-white font-bold text-base px-6 py-3.5 rounded-2xl inline-flex items-center gap-2">
+          <span>Armar mi pedido ahora</span>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#ubicacion" class="px-5 py-3.5 rounded-2xl font-bold text-sm text-marino border-2 border-marino/20 hover:border-marino transition">
+          📍 La Rioja 98, CABA
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- POR QUE -->
-<section id="porque" class="bg-choc text-cream py-16">
-  <div class="max-w-6xl mx-auto px-4">
-    <h2 class="font-serif font-bold text-3xl md:text-4xl text-center">Por qué elegirnos</h2>
-    <div class="grid md:grid-cols-3 gap-6 mt-10">
-      <div class="bg-cream/5 border border-cream/15 rounded-2xl p-6"><div class="text-3xl">🍦</div><h3 class="font-serif font-bold text-xl mt-3">Elaboración artesanal diaria</h3><p class="mt-2 text-cream/80">Preparamos nuestros helados todos los días, en pequeñas tandas, para que lleguen frescos y cremosos.</p></div>
-      <div class="bg-cream/5 border border-cream/15 rounded-2xl p-6"><div class="text-3xl">🌿</div><h3 class="font-serif font-bold text-xl mt-3">Ingredientes naturales</h3><p class="mt-2 text-cream/80">Pistacho, chocolate, dulce de leche y fruta: sabores clásicos hechos con materias primas elegidas.</p></div>
-      <div class="bg-cream/5 border border-cream/15 rounded-2xl p-6"><div class="text-3xl">🏠</div><h3 class="font-serif font-bold text-xl mt-3">Atención de barrio</h3><p class="mt-2 text-cream/80">Te recibimos en Balvanera con trato cercano. Y con 4.9 en Google, nuestros clientes lo notan.</p></div>
-    </div>
-  </div>
-</section>
+  <!-- CONSTRUCTOR DE PEDIDO -->
+  <main id="armar-pedido" class="max-w-5xl mx-auto px-4 pb-20 space-y-12">
 
-<!-- CONTACTO -->
-<section id="contacto" class="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-start">
-  <div>
-    <h2 class="font-serif font-bold text-3xl md:text-4xl">Visitanos</h2>
-    <ul class="mt-6 space-y-4">
-      <li><b>📍 Dirección</b><br>Av. Jujuy 211, Balvanera, Buenos Aires</li>
-      <li><b>🕒 Horarios</b><br>Lunes a sábado de 11:00 a 23:00 hs</li>
-      <li><b>📞 Teléfono</b><br><a href="tel:+541145669793" class="underline">+54 11 4566-9793</a></li>
-      <li><b>📸 Instagram</b><br><a href="https://www.instagram.com/gelatofamulari" target="_blank" rel="noopener" class="underline">@gelatofamulari</a></li>
-    </ul>
-    <div class="mt-7 flex flex-wrap gap-3">
-      <a href="https://www.google.com/maps/search/?api=1&query=Av.+Jujuy+211+Balvanera+Buenos+Aires" target="_blank" rel="noopener" class="bg-choc text-cream px-6 py-3 rounded-full font-semibold">Abrir en Google Maps</a>
-      <a data-call href="tel:+541145669793" class="bg-gold text-choc px-6 py-3 rounded-full font-bold">Llamar para Pedir (011 4566-9793)</a>
-    </div>
-  </div>
-  <div class="rounded-3xl overflow-hidden border border-choc/10 shadow-sm bg-white">
-    <iframe title="Mapa" loading="lazy" class="w-full h-80" src="https://www.google.com/maps?q=Av.+Jujuy+211+Balvanera+Buenos+Aires&output=embed"></iframe>
-  </div>
-</section>
+    <!-- PASO 1: TAMAÑOS -->
+    <section>
+      <div class="flex flex-wrap items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-frutilla">Paso 1</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-marino">Elegí el tamaño o extra</h2>
+        </div>
+        <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">
+          * Precios de referencia editables por el local
+        </span>
+      </div>
 
-<footer class="bg-choc text-cream/80 text-sm">
-  <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4">
-    <p>© <span id="yr"></span> Heladería Famulari · Av. Jujuy 211, Balvanera</p>
-    <p class="flex gap-4">También en:
-      <a href="https://www.pedidosya.com.ar" target="_blank" rel="noopener" class="underline">PedidosYa</a>
-      <a href="https://www.rappi.com.ar" target="_blank" rel="noopener" class="underline">Rappi</a>
-    </p>
-  </div>
-</footer>
+      <div id="sizes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </section>
 
-<a data-call href="tel:+541145669793" aria-label="Llamar para pedir" class="fixed bottom-4 left-4 right-4 z-40 bg-choc text-cream rounded-full px-5 py-3 font-bold shadow-lg text-center md:hidden">📞 Llamar para Pedir (011 4566-9793)</a>
+    <!-- PASO 2: SELECTOR DE SABORES -->
+    <section id="paso-sabores" class="brutal-card rounded-3xl p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-slate-100">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-pistacho">Paso 2</span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-marino">Elegí tus sabores</h2>
+          <p id="builder-subtitle" class="text-sm text-slate-600 mt-1">
+            Armando: <strong class="text-marino" id="active-size-label">Pote de 1/4 Kg</strong> (máx. <span id="max-flavors-label">3</span> sabores)
+          </p>
+        </div>
 
-<script>
-// ===== CONFIGURACIÓN =====
-const PHONE_TEL = "tel:+541145669793"; // teléfono fijo del local
-const IMAGES = {
-  hero:    "https://d8j0ntlcm91z4.cloudfront.net/user_3LepgwVnw4mj5b5vSaVEsloZ2DQ/hf_20261203_010719_6b3d3c1d-1841-40f4-9b61-2429f9d7f95b.png",
-  pote:    "https://d8j0ntlcm91z4.cloudfront.net/user_3LepgwVnw4mj5b5vSaVEsloZ2DQ/hf_20261203_010720_737d7e3e-788d-48fd-8e24-2fdd9188c210.png",
-  vasitos: "https://d8j0ntlcm91z4.cloudfront.net/user_3LepgwVnw4mj5b5vSaVEsloZ2DQ/hf_20261203_010719_9dd47ad7-129d-49cc-a4fb-6bf17416459f.png",
-  sabores: "https://d8j0ntlcm91z4.cloudfront.net/user_3LepgwVnw4mj5b5vSaVEsloZ2DQ/hf_20261203_010720_66c77df9-968b-4616-ae3b-1a44fbc5e6f3.png"
-}; // pegá acá las URLs de las imágenes generadas
+        <button id="add-pote-btn" onclick="addCurrentItemToCart()" class="brutal-btn bg-pistacho hover:bg-emerald-600 text-white font-bold px-5 py-3 rounded-2xl text-sm whitespace-nowrap">
+          + Agregar al pedido ($<span id="active-size-price">9.500</span>)
+        </button>
+      </div>
 
-// ===== DATOS =====
-const SIZES = [
-  { id:"1kg",     label:"1 kg",  price:24000, max:4 },
-  { id:"half",    label:"½ kg",  price:13000, max:3 },
-  { id:"quarter", label:"¼ kg",  price:8000,  max:3 }
-];
-const FLAVORS = ["Dulce de Leche Granizado","Chocolate Famulari","Sambayón","Pistacho","Frutilla a la Crema","Limón"];
-const EXTRAS = [
-  { id:"v1", label:"Vasito comestible", price:250 },
-  { id:"v3", label:"Pack 3 vasitos",    price:700 },
-  { id:"v6", label:"Pack 6 vasitos",    price:1350 }
-];
-const money = n => "$" + n.toLocaleString("es-AR");
-const state = { size:null, flavors:new Set(), extras:{v1:0,v3:0,v6:0} };
+      <!-- CHIPS DE SABORES SELECCIONADOS -->
+      <div class="my-5 p-4 rounded-2xl bg-vainilla border-2 border-dashed border-marino/30">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Sabores elegidos para este ítem:</span>
+          <span class="text-xs font-extrabold text-marino"><span id="selected-count">0</span> / <span id="selected-max">3</span></span>
+        </div>
+        <div id="selected-chips" class="flex flex-wrap gap-2 min-h-[34px] items-center">
+          <span class="text-sm text-slate-400 italic">Tocá los sabores de abajo para agregarlos...</span>
+        </div>
+      </div>
 
-// ===== IMÁGENES (con fallback degradé) =====
-document.querySelectorAll("[data-img]").forEach(img => {
-  const url = IMAGES[img.dataset.img];
-  if (!url) return;
-  img.onload = () => img.classList.remove("hidden");
-  img.src = url;
-});
+      <!-- PESTAÑAS DE CATEGORÍAS -->
+      <div id="category-tabs" class="flex gap-2 overflow-x-auto pb-3 mb-4">
+        <!-- Se llena dinámicamente -->
+      </div>
 
-// ===== RENDER =====
-const $ = id => document.getElementById(id);
-$("yr").textContent = new Date().getFullYear();
+      <!-- LISTA DE SABORES -->
+      <div id="flavors-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
+        <!-- Se llena dinámicamente -->
+      </div>
+    </section>
 
-$("sizes").innerHTML = SIZES.map(s => `
-  <label class="cursor-pointer"><input type="radio" name="size" value="${s.id}" class="sr-only">
-    <div class="border-2 border-choc/15 rounded-2xl p-4 bg-cream transition">
-      <p class="font-serif font-bold text-xl">${s.label}</p><p class="text-sm text-choc2">Hasta ${s.max} sabores</p><p class="font-bold mt-1">${money(s.price)}</p>
-    </div></label>`).join("");
+    <!-- UBICACIÓN Y HORARIOS -->
+    <section id="ubicacion" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="brutal-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-frutilla/10 text-frutilla px-3 py-1 rounded-full mb-3">Nuestro Local</span>
+          <h3 class="font-display font-bold text-2xl text-marino mb-2">Balvanera / Once</h3>
+          <p class="text-slate-600 text-sm mb-4">Helado artesanal servido en el momento. Retirá por mostrador o pedí con delivery propio en la zona.</p>
+          <ul class="space-y-2.5 text-sm font-medium text-marino mb-6">
+            <li class="flex items-center gap-2"><span>📍</span> <strong>Dirección:</strong> La Rioja 98, CABA</li>
+            <li class="flex items-center gap-2"><span>🕒</span> <strong>Horarios:</strong> Lunes a Domingo de 12:00 a 02:00 hs</li>
+            <li class="flex items-center gap-2"><span>📱</span> <strong>WhatsApp directo:</strong> +54 9 11 6332-7219</li>
+          </ul>
+        </div>
+        <a href="https://google.com" target="_blank" rel="noopener" class="brutal-btn bg-white hover:bg-slate-50 text-marino font-bold text-sm px-5 py-3 rounded-xl text-center">
+          Abrir en Google Maps ↗
+        </a>
+      </div>
 
-$("flavors").innerHTML = FLAVORS.map(f => `
-  <label class="chip cursor-pointer"><input type="checkbox" value="${f}" class="sr-only">
-    <span class="inline-block border border-choc/30 rounded-full px-4 py-2 text-sm font-medium bg-white transition">${f}</span></label>`).join("");
-
-$("extras").innerHTML = EXTRAS.map(e => `
-  <div class="bg-white border border-choc/10 rounded-2xl p-4 flex items-center justify-between">
-    <div><p class="font-medium text-sm">${e.label}</p><p class="text-xs text-choc2">${money(e.price)}</p></div>
-    <div class="flex items-center gap-2">
-      <button type="button" data-ex="${e.id}" data-d="-1" class="w-8 h-8 rounded-full bg-cream2 font-bold">−</button>
-      <span id="q-${e.id}" class="w-5 text-center font-semibold">0</span>
-      <button type="button" data-ex="${e.id}" data-d="1" class="w-8 h-8 rounded-full bg-choc text-cream font-bold">+</button>
-    </div>
-  </div>`).join("");
-
-function sel(){ return SIZES.find(s => s.id === state.size); }
-function refresh(){
-  const s = sel();
-  const boxes = document.querySelectorAll("#flavors input");
-  boxes.forEach(b => { b.disabled = !s || (!b.checked && state.flavors.size >= s.max); });
-  $("flavCount").textContent = s ? `(${state.flavors.size}/${s.max})` : "(elegí primero el tamaño)";
-  let total = s ? s.price : 0;
-  EXTRAS.forEach(e => total += e.price * state.extras[e.id]);
-  $("total").textContent = money(total);
-  const ready = s && state.flavors.size > 0;
-  const rows = [];
-  if (s) {
-    rows.push(`<li>🍨 <b>${s.label}</b> de helado — ${money(s.price)}</li>`);
-    rows.push(`<li>Sabores: ${state.flavors.size ? [...state.flavors].join(", ") : "<i>todavía sin elegir</i>"}</li>`);
-  }
-  EXTRAS.forEach(e => { const q = state.extras[e.id]; if (q) rows.push(`<li>➕ ${q} × ${e.label} — ${money(e.price * q)}</li>`); });
-  $("summary").innerHTML = rows.length ? rows.join("") : '<li class="text-choc2">Todavía no elegiste nada. Empezá por el tamaño.</li>';
-  $("hint").textContent = ready ? "" : (s ? "Elegí al menos un sabor." : "");
-}
-
-document.querySelectorAll("#sizes input").forEach(r => r.addEventListener("change", () => {
-  state.size = r.value;
-  const max = sel().max;
-  const picked = [...state.flavors];
-  state.flavors = new Set(picked.slice(0, max));
-  document.querySelectorAll("#flavors input").forEach(b => b.checked = state.flavors.has(b.value));
-  refresh();
-}));
-document.querySelectorAll("#flavors input").forEach(b => b.addEventListener("change", () => {
-  b.checked ? state.flavors.add(b.value) : state.flavors.delete(b.value);
-  refresh();
-}));
-document.querySelectorAll("[data-ex]").forEach(btn => btn.addEventListener("click", () => {
-  const id = btn.dataset.ex;
-  state.extras[id] = Math.max(0, Math.min(20, state.extras[id] + Number(btn.dataset.d)));
-  $("q-"+id).textContent = state.extras[id];
-  refresh();
-}));
-document.querySelectorAll("[data-quick]").forEach(btn => btn.addEventListener("click", () => {
-  const r = document.querySelector(`#sizes input[value="${btn.dataset.quick}"]`);
-  r.checked = true; r.dispatchEvent(new Event("change"));
-  $("pedido").scrollIntoView({ behavior:"smooth", block:"start" });
-}));
-
-// ===== LLAMADA =====
-document.querySelectorAll("[data-call]").forEach(a => a.href = PHONE_TEL);
-$("callBtn").href = PHONE_TEL;
-refresh();
-</script>
-</body>
-</html>
+      <div class="brutal-card rounded-3xl p-6 sm:p-8 bg-marino text-white flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider bg-pistacho text-marino px-3 py-1 rounded-full mb-3">Trasnoche</span>
+          <h3 class="font-display font-bold text-2xl mb-3">¿Antojo después de medianoche?</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-6">
+            Seguimos abiertos todos los días hasta las <strong>02:00 hs</strong>. Armá tu pote en la web y mandalo directo a nuestro WhatsApp sin pagar sobreprecios de aplicaciones.
+          </p>
+        </div>
